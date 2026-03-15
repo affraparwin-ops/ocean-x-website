@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean-X A - Marine Weather Forecasting</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="spinner">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <h1 class="logo">Ocean-X A</h1>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#demo">Demo</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Ocean-X A: Revolutionizing Marine Weather Prediction</h1>
+            <p>AI-powered forecasts for waves, winds, currents—up to 10 days ahead.</p>
+            <div class="cta-buttons">
+                <button id="live-demo-btn" class="btn primary">Live Demo</button>
+                <a href="#features" class="btn secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="wave-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">🌊</div>
+                    <h3>High-Resolution Nowcasts/Hindcasts</h3>
+                    <ul>
+                        <li>Real-time wave modeling</li>
+                        <li>Historical data analysis</li>
+                        <li>Precision up to 1km resolution</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🛰️</div>
+                    <h3>Real-Time Satellite + In-Situ Data</h3>
+                    <ul>
+                        <li>Live satellite imagery</li>
+                        <li>Buoy and sensor integration</li>
+                        <li>Continuous data updates</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">⚠️</div>
+                    <h3>Risk Mitigation for Offshore Ops</h3>
+                    <ul>
+                        <li>Oil rig safety alerts</li>
+                        <li>Shipping route optimization</li>
+                        <li>Storm surge predictions</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🌪️</div>
+                    <h3>Custom Regional Models</h3>
+                    <ul>
+                        <li>Bay of Bengal cyclones</li>
+                        <li>Tropical storm tracking</li>
+                        <li>Localized weather patterns</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2>Interactive Demo</h2>
+            <div class="demo-controls">
+                <label for="date-range">Forecast Days: <span id="date-display">Day 1</span></label>
+                <input type="range" id="date-range" min="0" max="9" value="0">
+                <label for="location">Location:</label>
+                <select id="location">
+                    <option value="bay-of-bengal">Bay of Bengal</option>
+                    <option value="atlantic">Atlantic Ocean</option>
+                    <option value="pacific">Pacific Ocean</option>
+                </select>
+            </div>
+            <div class="forecast-display">
+                <p id="forecast-text">Wave Height: 2.5m | Wind Speed: 15 knots | Cyclone Risk: Low</p>
+            </div>
+            <div class="demo-content">
+                <div class="map-container">
+                    <div id="map"></div>
+                </div>
+                <div class="charts">
+                    <div class="chart">
+                        <canvas id="wave-chart"></canvas>
+                    </div>
+                    <div class="chart">
+                        <canvas id="wind-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Ocean-X A</h2>
+            <p>Combines numerical models, ML for precise site-specific predictions.</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2024: Prototype Development</h3>
+                        <p>Initial AI model training with historical marine data.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2025: Beta Testing</h3>
+                        <p>Field testing with offshore partners.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2026: Full Launch</h3>
+                        <p>Global deployment of Ocean-X A platform.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="team">
+                <h3>Our Team</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/100x100/0074D9/fff?text=Dr.+Ocean" alt="Team Member 1">
+                        <h4>Dr. Alex Ocean</h4>
+                        <p>Lead AI Researcher</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/100x100/0074D9/fff?text=Sarah+Waves" alt="Team Member 2">
+                        <h4>Sarah Waves</h4>
+                        <p>Data Scientist</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/100x100/0074D9/fff?text=Mike+Current" alt="Team Member 3">
+                        <h4>Mike Current</h4>
+                        <p>Marine Engineer</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/100x100/0074D9/fff?text=Lisa+Storm" alt="Team Member 4">
+                        <h4>Lisa Storm</h4>
+                        <p>Frontend Developer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-content">
+                <form id="contact-form">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <textarea id="message" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn primary">Send Message</button>
+                </form>
+                <div class="contact-info">
+                    <p><a href="https://github.com/yourusername/ocean-x-a" target="_blank">GitHub Repository</a></p>
+                    <p><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Demo Video</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Ocean-X A. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- Modal -->
+    <div id="demo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Live Demo</h2>
+            <p>This is a placeholder for the live demo. In a real implementation, this would contain an embedded interactive demo.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
